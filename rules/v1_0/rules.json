@@ -1,0 +1,120 @@
+[
+  {
+    "rule_id": "LM-PC-001",
+    "rule_name": "Manufacturer / Packer / Importer Identity & Address",
+    "legal_source": "Legal Metrology (Packaged Commodities) Rules, 2011 — Rule 6(1)(a)",
+    "source_version": "Rule 6(1)(a) as amended",
+    "requirement": "Name and complete address of the manufacturer, or where the manufacturer is not the packer, the name and address of the manufacturer and packer, or for imported packages, the name and address of the importer must be declared on every package.",
+    "applicability": "All packaged commodities intended for retail sale.",
+    "conditions": {
+      "requires_address": true,
+      "requires_identity_keyword": true
+    },
+    "exceptions": "Small packages below 10g or 10ml where principal display area is insufficient.",
+    "validation_logic": "Regex match for manufacturer/packer/importer keyword AND address pattern (city, state, PIN code, or industrial area).",
+    "severity": "CRITICAL",
+    "evidence_requirement": "Source panel image showing identity text block and address string.",
+    "human_verification_requirement": "Verify that complete postal address with PIN code is present."
+  },
+  {
+    "rule_id": "LM-PC-002",
+    "rule_name": "Standard Net Quantity & Unit Representation",
+    "legal_source": "Legal Metrology (Packaged Commodities) Rules, 2011 — Rule 6(1)(b) & Rule 11",
+    "source_version": "Rule 6(1)(b) & Rule 11",
+    "requirement": "Net quantity of the commodity contained in the package in terms of standard unit of weight or measure (g, kg, ml, L, m, cm, pcs) must be clearly stated on the principal display panel.",
+    "applicability": "All packaged commodities.",
+    "conditions": {
+      "requires_numeric_value": true,
+      "requires_legal_unit": true
+    },
+    "exceptions": "Individual items sold by count under 6 pieces if visible from outside.",
+    "validation_logic": "Regex search for 'Net Quantity' / 'Net Wt' followed by numeric amount and standard unit.",
+    "severity": "CRITICAL",
+    "evidence_requirement": "Principal display panel image snippet with net quantity declaration.",
+    "human_verification_requirement": "Check physical contents against declared net quantity if weight mismatch suspected."
+  },
+  {
+    "rule_id": "LM-PC-003",
+    "rule_name": "Maximum Retail Price (MRP) & Tax Declaration",
+    "legal_source": "Legal Metrology (Packaged Commodities) Rules, 2011 — Rule 6(1)(e)",
+    "source_version": "Rule 6(1)(e) amended 2022 (unit sale price)",
+    "requirement": "Maximum Retail Price (MRP) inclusive of all taxes must be declared in Indian Rupees (₹ or Rs.) format: 'MRP ₹xx.xx (inclusive of all taxes)'.",
+    "applicability": "All retail packaged commodities.",
+    "conditions": {
+      "requires_mrp_keyword": true,
+      "requires_currency_symbol": true,
+      "requires_tax_statement": true
+    },
+    "exceptions": "Unpackaged commodities, commodities sold for wholesale or institution use.",
+    "validation_logic": "Regex search for MRP / Price keyword, numeric value, and tax statement ('inclusive of all taxes' or 'incl. of all taxes').",
+    "severity": "CRITICAL",
+    "evidence_requirement": "Price tag panel image showing numeric MRP and tax statement.",
+    "human_verification_requirement": "Verify MRP is not overwritten or dual-priced."
+  },
+  {
+    "rule_id": "LM-PC-004",
+    "rule_name": "Consumer Care Helpline & Contact Information",
+    "legal_source": "Legal Metrology (Packaged Commodities) Rules, 2011 — Rule 6(1)(ea)",
+    "source_version": "Rule 6(1)(ea)",
+    "requirement": "Name, address, telephone number, and e-mail address of the person or office who can be contacted in case of consumer complaints.",
+    "applicability": "All retail packaged commodities.",
+    "conditions": {
+      "requires_helpline_keyword": true,
+      "requires_phone_or_email": true
+    },
+    "exceptions": "Exempted small packages with area < 10 cm².",
+    "validation_logic": "Search for 'Consumer Care' / 'Customer Support' keyword combined with valid telephone number or email address pattern.",
+    "severity": "HIGH",
+    "evidence_requirement": "Panel snippet with customer helpline phone number and email.",
+    "human_verification_requirement": "Dial toll-free number or test email responsiveness during audit."
+  },
+  {
+    "rule_id": "LM-PC-005",
+    "rule_name": "Month & Year of Manufacture / Packing",
+    "legal_source": "Legal Metrology (Packaged Commodities) Rules, 2011 — Rule 6(1)(d)",
+    "source_version": "Rule 6(1)(d) as amended",
+    "requirement": "Month and year in which the commodity is manufactured or pre-packed or imported must be declared (e.g. 'Packed: MM/YYYY' or 'Mfg Date: MM/YYYY').",
+    "applicability": "All packaged commodities.",
+    "conditions": {
+      "requires_date_keyword": true,
+      "requires_month_year_format": true
+    },
+    "exceptions": "Bidi, LPG cylinders, or exempted agricultural commodities.",
+    "validation_logic": "Regex search for date keywords ('mfg', 'packed', 'pkd', 'date of packing') with MM/YYYY or DD/MM/YYYY format.",
+    "severity": "HIGH",
+    "evidence_requirement": "Batch / Date panel snapshot showing legibility.",
+    "human_verification_requirement": "Verify date is legible and not expired."
+  },
+  {
+    "rule_id": "LM-PC-006",
+    "rule_name": "Country of Origin Declaration",
+    "legal_source": "Legal Metrology (Packaged Commodities) Rules, 2011 — Rule 6(1)(f)",
+    "source_version": "Rule 6(1)(f) introduced via 2020 Amendment",
+    "requirement": "Name of the Country of Origin where the commodity is manufactured or produced must be declared on every package.",
+    "applicability": "All packaged commodities, particularly imported items.",
+    "conditions": {
+      "requires_origin_statement": true
+    },
+    "exceptions": "Domestic goods where manufacturer address explicitly indicates India.",
+    "validation_logic": "Regex search for 'Country of Origin' or 'Made in' followed by country name.",
+    "severity": "MEDIUM",
+    "evidence_requirement": "Package panel snippet containing origin statement.",
+    "human_verification_requirement": "Cross-check with import documentation for imported items."
+  },
+  {
+    "rule_id": "LM-PC-007",
+    "rule_name": "Font Height & Readability Standard",
+    "legal_source": "Legal Metrology (Packaged Commodities) Rules, 2011 — Rule 9 & Schedule II",
+    "source_version": "Rule 9 Schedule II font height norms",
+    "requirement": "Mandatory declarations must satisfy minimum font height requirements based on net quantity / principal display panel size (e.g. minimum 1.0mm to 6.0mm depending on package size).",
+    "applicability": "All mandatory declarations on principal display panel.",
+    "conditions": {
+      "requires_minimum_font_height_mm": 1.5
+    },
+    "exceptions": "Small packages under 50g.",
+    "validation_logic": "Computer-vision contour height calculation relative to panel dimensions.",
+    "severity": "MEDIUM",
+    "evidence_requirement": "Bounding box height measurement overlay.",
+    "human_verification_requirement": "Physical calliper/scale measurement required on physical package sample."
+  }
+]
